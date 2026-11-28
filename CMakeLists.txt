@@ -11,10 +11,12 @@ if(APPLE)
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Target architectures")
 endif()
 
-# Single source of the version: juce_add_plugin defaults the plugin version to
-# PROJECT_VERSION, so JucePlugin_VersionString (the top bar, and the version
-# stamped into saved states and presets) follows this line alone.
-project(TeAr VERSION 0.6.0)
+# The version is the git tag's (cmake/Version.cmake), nowhere else.
+# juce_add_plugin defaults the plugin version to PROJECT_VERSION, so
+# JucePlugin_VersionString (the version stamped into saved states and
+# presets) is the tag's number; the top bar shows TEAR_VERSION_DISPLAY.
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/Version.cmake)
+project(TeAr VERSION ${TEAR_VERSION_NUMBER})
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -74,6 +76,15 @@ target_sources(TeAr PRIVATE
 
 target_include_directories(TeAr PRIVATE Source)
 
+# The version the top bar shows, in a generated header (rewritten only when
+# it changes, so a new commit recompiles the editor, not the whole plugin);
+# version.txt for the release workflow (the macOS installer's version, and
+# the check against the tag).
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/cmake/TeArVersion.h.in
+               ${CMAKE_CURRENT_BINARY_DIR}/generated/TeArVersion.h @ONLY)
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/version.txt "${TEAR_VERSION_NUMBER}\n")
+target_include_directories(TeAr PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/generated)
+
 juce_generate_juce_header(TeAr)
 
 target_compile_definitions(TeAr
@@ -129,7 +140,8 @@ if(TEAR_BUILD_TESTS)
         Source/ArpeggiatorComponent.cpp
         Source/popupWindow.cpp)
     juce_generate_juce_header(TeArStateTests)
-    target_include_directories(TeArStateTests PRIVATE Source ${doctest_SOURCE_DIR})
+    target_include_directories(TeArStateTests PRIVATE Source ${doctest_SOURCE_DIR}
+        ${CMAKE_CURRENT_BINARY_DIR}/generated)
     target_compile_definitions(TeArStateTests PRIVATE
         TEAR_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
         JucePlugin_Name="TeAr"

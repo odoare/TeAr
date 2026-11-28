@@ -140,15 +140,16 @@ on a commit nobody can fetch fails there.
 
 ## Releasing
 
-The version has one source: the `project()` line in `CMakeLists.txt`.
+The version has one source: the git tag. `cmake/Version.cmake` reads the
+latest `vX.Y.Z` reachable from HEAD (`git describe`) before `project()`, so the
+plugin version, the version stamped into saved states, the top bar and the pkg
+installer version all follow the tag; between two tags the top bar shows the
+commits since (`0.6.0-3-gabc1234`). `-DTEAR_VERSION=X.Y.Z` overrides it, for a
+source archive without git.
 
-```cmake
-project(TeAr VERSION 0.5.0)
-```
-
-`juce_add_plugin` defaults the plugin version to `PROJECT_VERSION`, so the top
-bar, the version stamped into saved states, and the pkg installer version all
-follow that line. Bump it, commit, and only then tag.
+Before tagging, move the `[Unreleased]` section of `CHANGELOG.md` to
+`[X.Y.Z] - YYYY-MM-DD` and commit: the release workflow publishes that section
+as the release notes, and stops in its first job if the tag has none.
 
 ```bash
 git tag -a v0.5.0 -m "TeAr 0.5.0"

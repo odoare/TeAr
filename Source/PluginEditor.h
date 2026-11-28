@@ -14,6 +14,7 @@
 #include "ArpeggiatorComponent.h"
 #include "Theme.h"
 #include "popupWindow.h"
+#include "TeArVersion.h"   // generated: TEAR_VERSION_DISPLAY
 
 class TeArAudioProcessorEditor : public juce::AudioProcessorEditor,
                                  public juce::Timer,
@@ -81,7 +82,7 @@ private:
     fxme::FxmeLookAndFeel fxmeLAF;
 
     // --- FX-Mechanics chrome ---
-    fxme::TopBar topBar { "TeAr", "the text arpeggiator", JucePlugin_VersionString,
+    fxme::TopBar topBar { "TeAr", "the text arpeggiator", TEAR_VERSION_DISPLAY,
                           juce::ImageCache::getFromMemory (BinaryData::logo686_png,
                                                            BinaryData::logo686_pngSize) };
     fxme::PresetBarComponent presetBar { audioProcessor.getPresetManager() };

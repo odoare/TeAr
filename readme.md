@@ -11,12 +11,15 @@ Video demo: [https://www.youtube.com/watch?v=__oc9Wncv1Y](https://www.youtube.co
 
 Video tutorial: [https://www.youtube.com/watch?v=pWOuQep7nIs](https://www.youtube.com/watch?v=pWOuQep7nIs)
 
+Note that these videos are quite old now, and don't expose all the new features of TeAr.
+
 ## Key Features
 
 *   **Variable Number of Arpeggiator Engines**: Add or remove engines on the fly with the `+` / `-` buttons. Create complex polyrhythms and layered melodic lines.
 *   **Per-Arp Controls**: Each engine has its own On/Off switch, pattern editor, subdivision, and MIDI output channel.
 *   **Powerful Pattern Language**: A rich text-based language for defining arpeggio sequences with modifiers for velocity, octave, pitch, gate and step duration, plus chords, euclidean and binary rhythms, repeats and variations.
 *   **Comprehensive Scale Library**: A wide selection of musical scales and modes to define the harmonic landscape.
+*   **MPE Output and Links** (new in 0.6.0): with the **MPE** switch on, every note goes out on its own channel with its own pitch bend, so an MPE synth (Camshaft, for one) can play glides (`3~5`) and legato jumps (`3^5`) written in the pattern. Off by default. See [Links and MPE](#links-and-mpe-new-in-060).
 *   **Visual Feedback**: A real-time scale display highlights the active scale, its root, and the notes currently being played by each arpeggiator, color-coded for clarity.
 
 ## Pattern Generator

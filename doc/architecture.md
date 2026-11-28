@@ -35,7 +35,7 @@ with its own pattern, step duration, MIDI output channel and on/off state.
 ## Layout
 
 ```
-CMakeLists.txt              project(TeAr VERSION 0.5.0) is the single version source
+CMakeLists.txt              version from the git tag (cmake/Version.cmake)
                             formats VST3 / AU / CLAP; CLAP ID com.fx-mechanics.TeAr,
                             features note-effect stereo
 cmake/Dependencies.cmake    pins: JUCE 9.0.4, FxmeTools, clap-juce-extensions
@@ -327,9 +327,13 @@ pre-roll design below.
 
 ## Release
 
-`project(TeAr VERSION x.y.z)` in `CMakeLists.txt` is the only place the version
-is set. The manual-run fallback in `.github/workflows/release.yml` duplicates
-it and drifts, so check it when bumping.
+The version is the git tag's, nowhere else: `cmake/Version.cmake` reads the
+latest `vX.Y.Z` with `git describe` before `project()`, so
+`JucePlugin_VersionString` (stamped into saved states and presets) is the
+tag's number, the top bar shows `TEAR_VERSION_DISPLAY` (`0.6.0-3-gabc1234`
+between releases, from the generated `TeArVersion.h`), and `version.txt` in
+the build folder gives the release workflow the pkg version and its check
+against the tag. Release notes are the tag's section of `CHANGELOG.md`.
 
 Before tagging: run the release workflow through `workflow_dispatch`, let the
 verify step pass, then download the macOS zip and check it with

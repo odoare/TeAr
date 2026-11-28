@@ -53,6 +53,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: TeAr
+          fetch-depth: 0   # history and tags: the version is the tag's (cmake/Version.cmake)
 
       - name: Configure & Build
         run: |
@@ -74,6 +75,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: TeAr
+          fetch-depth: 0   # history and tags: the version is the tag's (cmake/Version.cmake)
 
       - name: Configure & Build
         run: |
@@ -87,6 +89,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: TeAr
+          fetch-depth: 0   # history and tags: the version is the tag's (cmake/Version.cmake)
 
       - name: Configure & Build
         run: |
@@ -100,6 +103,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: TeAr
+          fetch-depth: 0   # history and tags: the version is the tag's (cmake/Version.cmake)
 
       - name: Configure & Build
         run: |
