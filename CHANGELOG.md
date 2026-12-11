@@ -13,6 +13,15 @@ notes, and stops before building if the tag has no section here
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-11
+
+### Fixed
+
+- The Linux x86_64 build is made on Ubuntu 24.04 again, as the arm64 one
+  already was: built on GitHub's newest Ubuntu, it asked for glibc 2.43 and did
+  not load on older systems. It now runs with glibc 2.39 or later
+  (Ubuntu 24.04, Debian 13 and later).
+
 ## [0.6.0] - 2026-11-28
 
 ### Added
@@ -58,6 +67,7 @@ notes, and stops before building if the tag has no section here
 Releases up to 0.5.0 predate this file: their notes are on the
 [releases page](https://github.com/odoare/TeAr/releases).
 
-[Unreleased]: https://github.com/odoare/TeAr/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/odoare/TeAr/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/odoare/TeAr/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/odoare/TeAr/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/odoare/TeAr/releases/tag/v0.5.0
