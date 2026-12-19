@@ -13,6 +13,17 @@ notes, and stops before building if the tag has no section here
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-19
+
+### Added
+
+- **GUI size.** A gear in the top bar opens the settings: the size of the
+  window and everything in it, 50 to 200 % in steps of 10. Saved for every
+  instance; open windows follow at once.
+- **Makefile** (Linux). `make` builds the plugin in Release; `make install`
+  also copies it in: VST3 to `~/.vst3`, CLAP to `~/.clap`. `make uninstall`
+  removes it.
+
 ## [0.6.1] - 2026-12-11
 
 ### Fixed
@@ -67,7 +78,8 @@ notes, and stops before building if the tag has no section here
 Releases up to 0.5.0 predate this file: their notes are on the
 [releases page](https://github.com/odoare/TeAr/releases).
 
-[Unreleased]: https://github.com/odoare/TeAr/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/odoare/TeAr/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/odoare/TeAr/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/odoare/TeAr/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/odoare/TeAr/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/odoare/TeAr/releases/tag/v0.5.0

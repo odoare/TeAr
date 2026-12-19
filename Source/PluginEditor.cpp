@@ -20,7 +20,7 @@ namespace
 
 //==============================================================================
 TeArAudioProcessorEditor::TeArAudioProcessorEditor (TeArAudioProcessor& p)
-    : AudioProcessorEditor (&p), audioProcessor (p)
+    : fxme::ScalableEditor (p, tear::appProperties()), audioProcessor (p)
 {
     audioProcessor.addChangeListener (this);
 
@@ -70,8 +70,11 @@ TeArAudioProcessorEditor::TeArAudioProcessorEditor (TeArAudioProcessor& p)
         setPresetPanelVisible (! presetOverlay.isVisible());
     };
 
-    topBar.setRightControls (&presetBar, Theme::presetBarWidth,
-                             &presetsButton, Theme::presetToggleWidth);
+    gearButton.setAccent (Theme::accent);
+
+    topBar.setRightControls ({ { &presetBar, Theme::presetBarWidth },
+                               { &presetsButton, Theme::presetToggleWidth },
+                               { &gearButton, 24 } });
 
     addChildComponent (presetOverlay);
     presetOverlay.browser.setAccentColour (Theme::accent);

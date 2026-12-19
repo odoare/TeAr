@@ -7,16 +7,18 @@
 #include <FxmeTools/components/ScaleKeyboardComponent.h>
 #include <FxmeTools/components/PresetBarComponent.h>
 #include <FxmeTools/components/PresetComponent.h>
+#include <FxmeTools/components/ScalableEditor.h>
 #include <FxmeTools/components/SplashOverlay.h>
 #include <FxmeTools/components/TextEntryFocusFixer.h>
 #include <FxmeTools/components/TopBar.h>
 #include "PluginProcessor.h"
 #include "ArpeggiatorComponent.h"
 #include "Theme.h"
+#include "AppSettings.h"
 #include "popupWindow.h"
 #include "TeArVersion.h"   // generated: TEAR_VERSION_DISPLAY
 
-class TeArAudioProcessorEditor : public juce::AudioProcessorEditor,
+class TeArAudioProcessorEditor : public fxme::ScalableEditor,   // the GUI size, behind the gear
                                  public juce::Timer,
                                  public juce::ChangeListener
 {
@@ -88,6 +90,7 @@ private:
     fxme::PresetBarComponent presetBar { audioProcessor.getPresetManager() };
     juce::TextButton         presetsButton { juce::String::fromUTF8 ("\xe2\x96\xbe") };
     PresetOverlay            presetOverlay { audioProcessor.getPresetManager() };
+    fxme::GuiScaleGearButton gearButton { tear::appProperties() };   // the GUI size
     GlowLine                 glowLine;
     fxme::SplashOverlay      splash;
 
